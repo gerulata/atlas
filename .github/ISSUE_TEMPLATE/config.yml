@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: User guide
+    url: https://gerulata.com/atlas/guide
+    about: How Atlas works, with recipes and a reference.
+  - name: Security problem
+    url: https://gerulata.com/contact
+    about: Please report security problems privately, not in a public issue.

@@ -1,0 +1,16 @@
+name: Feature request
+description: Something Atlas should do and doesn't.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What you're trying to do
+      description: The task or question you have, and where Atlas gets in the way. This matters more to us than a proposed solution.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help
+      description: How you'd like it to work, or how another tool does it.

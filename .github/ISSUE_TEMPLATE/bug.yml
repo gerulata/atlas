@@ -1,0 +1,54 @@
+name: Bug report
+description: Atlas crashed, gave a wrong answer or didn't do what the guide says.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to make it happen again
+      description: >
+        Steps, a script or an Atlas Script session log. If it depends on a graph, a small one
+        that shows the problem helps most. This issue is public: don't attach data you can't share.
+  - type: input
+    id: version
+    attributes:
+      label: Atlas version
+      description: Help ▸ About Atlas, `atlas-graph --version`, or `atlas_graph.__version__` in Python.
+      placeholder: "1.4.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: part
+    attributes:
+      label: Where
+      options:
+        - Desktop app
+        - Command line (atlas-graph)
+        - Python library
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: System
+      description: Operating system, and the graphics card if it's about drawing or the GPU layout.
+      placeholder: macOS 15.5, Apple M2 / Windows 11, RTX 4070 / Ubuntu 24.04
+    validations:
+      required: true
+  - type: input
+    id: size
+    attributes:
+      label: Graph size
+      description: Roughly how many nodes and edges, if it matters.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error messages or logs
+      render: text

@@ -1,0 +1,21 @@
+{
+  "machine": "apple-m2-ultra-64gb",
+  "os": "macOS 27.2.1",
+  "cpu": "Apple M2 Ultra",
+  "logical_cpus": 24,
+  "memory_gib": 64.0,
+  "gpu": "Apple M2 Ultra (60 cores)",
+  "versions": {
+    "atlas": "1.4.0",
+    "atlas-gpu": "1.4.0",
+    "gephi": "0.11.4 (toolkit)",
+    "graph-tool": "4.1",
+    "igraph": "1.0.0",
+    "networkit": "11.3",
+    "networkx": "3.7",
+    "java": "openjdk version \"21.0.13.1\" 2026-11-17 LTS",
+    "leidenalg": "0.12.0",
+    "python": "3.13.11"
+  },
+  "benchmark_commit": "ed92393"
+}

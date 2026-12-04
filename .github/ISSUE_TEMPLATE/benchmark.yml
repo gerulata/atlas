@@ -1,0 +1,16 @@
+name: Benchmark
+description: A setting, result or method in benchmarks/ that looks wrong or unfair.
+labels: [benchmark]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What's wrong
+      description: The tool, task and dataset, and what you think it should be. A better setting for a tool is welcome, ideally as a pull request to its runner in benchmarks/bench/runners/.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Documentation, a measurement or the command you ran.

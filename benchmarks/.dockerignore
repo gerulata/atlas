@@ -1,0 +1,6 @@
+data/
+.cache/
+.venv/
+work/
+results/
+.git/
