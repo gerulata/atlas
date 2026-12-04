@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use Atlas in your research, please cite it as below."
+type: software
+title: "Gerulata Atlas"
+abstract: >-
+  A desktop app, command line and Python library for exploring and analysing large directed
+  property graphs on a single workstation: GPU drawing from the overview to single edges,
+  standard network analyses with null models, layouts, and reproducible, scriptable views.
+authors:
+  - family-names: "Trnka"
+    given-names: "Michal"
+    affiliation: "Gerulata Technologies"
+  - family-names: "Čulík"
+    given-names: "Jakub"
+    affiliation: "Gerulata Technologies"
+version: "1.4.0"
+date-released: "2026-12-02"
+url: "https://gerulata.com/atlas"
+repository: "https://github.com/gerulata/atlas"
+keywords:
+  - network analysis
+  - graph visualization
+  - community detection
+  - graph layout
+  - GPU
