@@ -3,7 +3,7 @@
 - macOS 27.2.1; 24 logical CPUs; GPU Apple M2 Ultra (60 cores)
 - Atlas 1.4.0, Atlas (GPU) 1.4.0, Gephi 0.11.4 (toolkit), graph-tool 4.1, igraph 1.0.0, NetworKit 11.3, NetworkX 3.7
 - leidenalg 0.12.0, Python 3.13.11, openjdk version "21.0.13.1" 2026-11-17 LTS
-- benchmark commit `ed92393`
+- benchmark commit `92acf53`
 
 Each cell is the median time of the task alone (without loading the graph) over the repeats, then a quality score where the task has one. **n/a**: the tool has no such algorithm. **DNF**: did not finish within the time ceiling of 10.0 min per run, loading included (a tool that didn't finish a task on a smaller graph isn't run on the larger ones, and is DNF there too). **too large**: not attempted (NetworkX above 5 million edges). See [METHODOLOGY.md](../../METHODOLOGY.md) for what each task runs in each tool and how quality is scored.
 
