@@ -1,5 +1,7 @@
 # Gerulata Atlas
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24833882.svg)](https://doi.org/10.5281/zenodo.24833882)
+
 [Atlas](https://gerulata.com/atlas) is a desktop app, command line and Python library for
 exploring and analysing large graphs. It runs on macOS, Windows and Linux, on your own
 machine.
@@ -93,6 +95,10 @@ If Atlas helps your research, please cite it. GitHub's **Cite this repository** 
   version = {1.4.0},
   year    = {2026},
   publisher = {Gerulata Technologies},
+  doi     = {10.5281/zenodo.24833883},
   url     = {https://gerulata.com/atlas}
 }
 ```
+
+Each release has its own DOI on Zenodo; [10.5281/zenodo.24833882](https://doi.org/10.5281/zenodo.24833882)
+always resolves to the latest version.
