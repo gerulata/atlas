@@ -4,8 +4,8 @@
 
 | Tool | Version | Language of the algorithms | Parallel |
 |---|---|---|---|
-| Atlas (`atlas-graph` Python module) | 1.4.0 | Rust | yes, all cores |
-| Atlas command line, GPU layout only | 1.4.0 | Rust, WebGPU | GPU |
+| Atlas (`atlas-graph` Python module) | as in the results | Rust | yes, all cores |
+| Atlas command line, GPU layout only | as in the results | Rust, WebGPU | GPU |
 | Gephi toolkit | 0.11.4 | Java (Temurin 21) | ForceAtlas2 only |
 | graph-tool | 4.1 (conda-forge) | C++ | OpenMP, all cores |
 | igraph (python-igraph) + leidenalg | 1.0.0 + 0.12.0 | C | no |
@@ -50,9 +50,11 @@ has no dangling nodes, so the tools' different treatments of sinks don't matter.
   a loaded graph from another.
 - **Time** is the task alone, measured inside the process with a monotonic clock around the
   call, not including building the graph. Building the graph is reported separately as the
-  `load` task. For Atlas, loading writes a bundle to disk (Atlas keeps graphs as memory-mapped
-  bundles); later sessions open a bundle in milliseconds, but the benchmark charges the import
-  every time.
+  `load` task. Atlas keeps graphs as memory-mapped bundles on disk, which later sessions open
+  in milliseconds. Since the development build after 1.4.0, its import returns once the graph
+  is built in memory and writes the bundle in the background, and an analysis returns once
+  its result is computed and stores it in the background, so neither write is in the times.
+  In 1.4.0 both were.
 - **Memory** is the peak resident set size of the process (from `wait4`), so it includes the
   interpreter or JVM and the loaded graph. Gephi's heap may grow to three quarters of the
   machine's memory, and the JVM collects garbage lazily, so Gephi's peak overstates what it
@@ -84,7 +86,7 @@ the table says otherwise. "n/a" means the tool has no such algorithm.
 | clustering (local) | `clustering` | Clustering Coefficient | `local_clustering` | `transitivity_local_undirected` | `LocalClusteringCoefficient` (turbo) | `clustering` |
 | louvain | `louvain`, seeded | Modularity (Louvain, randomised, not seedable) | n/a | `community_multilevel` | `PLM` without refinement | `louvain_communities`, seeded |
 | leiden (modularity) | `leiden`, seeded | n/a (plugin only) | n/a | `leidenalg` ModularityVertexPartition, 2 iterations (default), seeded | `ParallelLeiden` | `leiden_communities(metric="modularity")`, seeded |
-| betweenness (exact) | `betweenness`: **sampled**, absolute error ≤ 0.005 with probability 0.9 | Network Diameter (also closeness and eccentricity) | `betweenness` | `betweenness` | `Betweenness` | `betweenness_centrality` |
+| betweenness (exact) | `betweenness`, `method=auto`: exact (Brandes) where that takes seconds, as on facebook and email-enron; sampled above, absolute error ≤ 0.005 with probability 0.9. 1.4.0 always sampled | Network Diameter (also closeness and eccentricity) | `betweenness` | `betweenness` | `Betweenness` | `betweenness_centrality` |
 | layout | graph NE (default), CPU | ForceAtlas2, 500 iterations, UI defaults for the graph size, all cores | `sfdp_layout` | `layout_drl` | n/a | `forceatlas2_layout`, 500 iterations |
 | layout, GPU | SNAP-tFDP, largest component on the GPU (command line) | | | | | |
 
@@ -106,7 +108,7 @@ harness computes with igraph (exact algorithms; PageRank by PRPACK's linear solv
   so higher modularity at similar time is better.
 - **betweenness**: Spearman rank correlation with exact betweenness, and the share of the
   exact top 1 % that the tool also ranks in its top 1 %. Both ignore scale, because tools
-  normalise differently and Atlas samples.
+  normalise differently and Atlas samples on larger graphs.
 - **layout**: neighbourhood preservation. For 2,000 sampled nodes with at least one
   neighbour, the share of a node's k nearest nodes in the drawing that are its graph
   neighbours, with k its degree; the mean is reported. 1 is perfect, and a random drawing
@@ -130,9 +132,8 @@ harness computes with igraph (exact algorithms; PageRank by PRPACK's linear solv
 - Each tool reads the canonical binary edge list through its fastest bulk API (Gephi through
   `addAllEdges`). Loading from the tools' own file importers (GraphML, CSV) would be slower
   for all of them.
-- Small graphs mostly measure fixed costs (process start-up is excluded, but Atlas writes a
-  result into the bundle, and Gephi works through attribute tables). Compare tools on the
-  medium and large tiers for throughput.
+- Small graphs mostly measure fixed costs (process start-up is excluded, but Gephi works
+  through attribute tables). Compare tools on the medium and large tiers for throughput.
 
 ## Reproducing
 

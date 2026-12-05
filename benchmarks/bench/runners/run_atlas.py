@@ -40,7 +40,10 @@ def layout(b, run):
 
 def betweenness(b, run):
     analysis("betweenness", "betweenness", "betweenness", seeded=True)(b, run)
-    run.note("sampled with an absolute error bound of 0.005 (Atlas has no exact mode)")
+    if "exact" in run.result["tool_stats"]:
+        run.note("method=auto: exact where that takes seconds, otherwise sampled with an absolute error bound of 0.005")
+    else:
+        run.note("sampled with an absolute error bound of 0.005 (1.4.0 has no exact mode)")
 
 
 if __name__ == "__main__":
