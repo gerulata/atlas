@@ -90,9 +90,13 @@ graph_tool() {
     if [[ -f $lock ]]; then
       "$CACHE/micromamba" create -y -p "$CACHE/graph-tool" -f "$lock"
     else
-      # No lock for this platform yet: solve once, then write the lock for next time.
+      # No lock for this platform yet: solve once, then write the lock for next time. On x86-64,
+      # builds for AVX2 (microarchitecture level 3): the solver would otherwise pick the level
+      # of the machine that writes the lock, and an AVX-512 build crashes on CPUs without it.
+      local arch=()
+      [[ $platform == linux-64 || $platform == osx-64 ]] && arch=("_x86_64-microarch-level=3")
       "$CACHE/micromamba" create -y -p "$CACHE/graph-tool" -c conda-forge --override-channels \
-        python=3.13 graph-tool-base=4.1 numpy
+        python=3.13 graph-tool-base=4.1 numpy ${arch[@]+"${arch[@]}"}
       "$CACHE/micromamba" env export -p "$CACHE/graph-tool" --explicit --md5 > "$lock"
       echo "wrote $lock: commit it" >&2
     fi
