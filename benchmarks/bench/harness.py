@@ -47,6 +47,21 @@ def _rss_bytes(ru_maxrss: int) -> int:
     return ru_maxrss if sys.platform == "darwin" else ru_maxrss * 1024
 
 
+def _peak_rss_linux(pid: int) -> int:
+    """A running process's peak resident memory on Linux (``VmHWM``), or 0.
+
+    ``wait4`` is no use for this on Linux: a process started by another takes over the
+    starter's peak at ``exec``, so every run would report at least the harness's memory."""
+    try:
+        with open(f"/proc/{pid}/status") as f:
+            for line in f:
+                if line.startswith("VmHWM:"):
+                    return int(line.split()[1]) * 1024
+    except (OSError, ValueError):
+        pass
+    return 0
+
+
 def run_once(tool: str, data: Path, task: str, out: Path, timeout: float, seed: int, layout_iterations) -> dict:
     """One process: returns its result line plus wall time, peak RSS and status."""
     if out.exists():
@@ -64,7 +79,12 @@ def run_once(tool: str, data: Path, task: str, out: Path, timeout: float, seed: 
             (os.POSIX_SPAWN_DUP2, se.fileno(), 2),
         ], setpgroup=0)
         status, rusage, timed_out = None, None, False
+        # On Linux the runner's own peak, read while it runs in case it stops without
+        # reporting it (it reports the final value itself).
+        seen = 0
         while True:
+            if sys.platform == "linux":
+                seen = max(seen, _peak_rss_linux(pid))
             wpid, status, rusage = os.wait4(pid, os.WNOHANG)
             if wpid:
                 break
@@ -75,7 +95,8 @@ def run_once(tool: str, data: Path, task: str, out: Path, timeout: float, seed: 
                 break
             time.sleep(0.02)
     wall = time.perf_counter() - start
-    record = {"wall_s": wall, "peak_rss": _rss_bytes(rusage.ru_maxrss)}
+    peak = seen if sys.platform == "linux" else _rss_bytes(rusage.ru_maxrss)
+    record = {"wall_s": wall, "peak_rss": peak}
     if timed_out:
         record["status"] = "timeout"
         return record
@@ -86,7 +107,8 @@ def run_once(tool: str, data: Path, task: str, out: Path, timeout: float, seed: 
         return record
     result = json.loads(lines[-1])
     kids = result.pop("children_peak_rss", 0)
-    record["peak_rss"] = max(record["peak_rss"], kids)
+    own = result.pop("own_peak_rss", 0)
+    record["peak_rss"] = max(record["peak_rss"], own, kids)
     record.update(result)
     return record
 

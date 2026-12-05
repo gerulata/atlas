@@ -55,8 +55,10 @@ has no dangling nodes, so the tools' different treatments of sinks don't matter.
   is built in memory and writes the bundle in the background, and an analysis returns once
   its result is computed and stores it in the background, so neither write is in the times.
   In 1.4.0 both were.
-- **Memory** is the peak resident set size of the process (from `wait4`), so it includes the
-  interpreter or JVM and the loaded graph. Gephi's heap may grow to three quarters of the
+- **Memory** is the peak resident set size of the process and of any process it starts, so it
+  includes the interpreter or JVM and the loaded graph. On macOS it comes from `wait4`; on
+  Linux from the process's own `VmHWM`, because there a process started by another takes
+  over the starter's peak, which would add the harness's memory to every run. Gephi's heap may grow to three quarters of the
   machine's memory, and the JVM collects garbage lazily, so Gephi's peak overstates what it
   needs.
 - **Time ceiling.** Every run has the same ceiling: 10 minutes from the start of the

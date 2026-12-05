@@ -80,7 +80,26 @@ class Run:
         kids = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss
         if kids:
             self.result["children_peak_rss"] = kids if sys.platform == "darwin" else kids * 1024
+        own = _peak_rss_linux()
+        if own:
+            self.result["own_peak_rss"] = own
         print(json.dumps(self.result), flush=True)
+
+
+def _peak_rss_linux() -> int:
+    """This process's peak resident memory on Linux (``VmHWM``), or 0 elsewhere.
+
+    The harness cannot get it from ``wait4`` there: a process takes over its starter's peak
+    at ``exec``, so every run would report at least the harness's own memory."""
+    try:
+        with open("/proc/self/status") as f:
+            lines = list(f)
+        for line in lines:
+            if line.startswith("VmHWM:"):
+                return int(line.split()[1]) * 1024
+    except OSError:
+        pass
+    return 0
 
 
 def main(tool: str, version: str, load, tasks: dict) -> None:
