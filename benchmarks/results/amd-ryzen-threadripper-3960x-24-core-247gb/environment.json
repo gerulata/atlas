@@ -1,0 +1,21 @@
+{
+  "machine": "amd-ryzen-threadripper-3960x-24-core-247gb",
+  "os": "Ubuntu 26.04.1 LTS (kernel 7.0.0-43-generic)",
+  "cpu": "AMD Ryzen Threadripper 3960X 24-Core Processor",
+  "logical_cpus": 48,
+  "memory_gib": 247.3,
+  "gpu": "NVIDIA TITAN RTX",
+  "versions": {
+    "atlas": "1.5.0-dev+4e5f944",
+    "atlas-gpu": "1.5.0-dev+4e5f944",
+    "gephi": "0.11.4 (toolkit)",
+    "graph-tool": "4.1",
+    "igraph": "1.0.0",
+    "networkit": "11.3",
+    "networkx": "3.7",
+    "java": "openjdk version \"21.0.13.1\" 2026-11-17 LTS",
+    "leidenalg": "0.12.0",
+    "python": "3.13.18"
+  },
+  "benchmark_commit": "bdc714b"
+}
