@@ -104,10 +104,9 @@ If Atlas helps your research, please cite it. GitHub's **Cite this repository** 
   version = {1.5.0},
   year    = {2026},
   publisher = {Gerulata Technologies},
-  doi     = {10.5281/zenodo.24833882},
-  url     = {https://gerulata.com/atlas}
+  url     = {https://github.com/gerulata/atlas/tree/v1.5.0}
 }
 ```
 
 The [project DOI](https://doi.org/10.5281/zenodo.24833882) resolves to the latest archived
-version. To cite a specific release, choose that version on Zenodo.
+version. Each archived release also has its own DOI.
