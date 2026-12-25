@@ -13,16 +13,12 @@ authors:
   - family-names: "Čulík"
     given-names: "Jakub"
     affiliation: "Gerulata Technologies"
-version: "1.4.0"
-doi: "10.5281/zenodo.24833883"
+version: "1.5.0"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.24833882"
     description: "All versions of Gerulata Atlas (resolves to the latest)"
-  - type: doi
-    value: "10.5281/zenodo.24833883"
-    description: "Gerulata Atlas 1.4.0"
-date-released: "2026-12-02"
+date-released: "2026-12-25"
 url: "https://gerulata.com/atlas"
 repository: "https://github.com/gerulata/atlas"
 keywords:

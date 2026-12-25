@@ -51,7 +51,7 @@ has no dangling nodes, so the tools' different treatments of sinks don't matter.
 - **Time** is the task alone, measured inside the process with a monotonic clock around the
   call, not including building the graph. Building the graph is reported separately as the
   `load` task. Atlas keeps graphs as memory-mapped bundles on disk, which later sessions open
-  in milliseconds. Since the development build after 1.4.0, its import returns once the graph
+  in milliseconds. In the 1.5 prerelease and 1.5.0, its import returns once the graph
   is built in memory and writes the bundle in the background, and an analysis returns once
   its result is computed and stores it in the background, so neither write is in the times.
   In 1.4.0 both were.

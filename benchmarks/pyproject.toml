@@ -5,7 +5,7 @@ description = "A reproducible benchmark of Atlas against Gephi, igraph, NetworKi
 requires-python = ">=3.12,<3.14"
 # Exact versions: the lock file pins the whole tree; these are the tools under test.
 dependencies = [
-    "atlas-graph==1.4.0",
+    "atlas-graph==1.5.0",
     "networkx==3.7",
     "igraph==1.0.0",
     "leidenalg==0.12.0",

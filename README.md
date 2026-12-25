@@ -76,12 +76,21 @@ problem, write to us through [gerulata.com/contact](https://gerulata.com/contact
 
 ## Benchmarks
 
-[`benchmarks/`](benchmarks/) compares Atlas with Gephi, graph-tool, igraph, NetworKit and
-NetworkX on public SNAP graphs, and scores every answer against an exact reference.
-Everything is pinned, so you can run it yourself. Results so far, on graphs of up to 22
-million edges: [Apple M2 Ultra](benchmarks/results/apple-m2-ultra-64gb/README.md). The benchmark code is
-under the [MIT licence](benchmarks/LICENSE); a better setting for another tool is welcome
-as a pull request.
+We timed Atlas, Gephi, graph-tool, igraph, NetworKit and NetworkX on public SNAP graphs.
+Each [report](benchmarks/) gives the timings, quality measures, machine configuration
+and raw run logs.
+
+- [Linux · AMD Threadripper 3960X](benchmarks/results/amd-ryzen-threadripper-3960x-24-core-247gb/README.md)
+  covers eight graphs up to 117 million edges. Atlas recorded the shortest median time in
+  63 of 64 comparisons. This run used **1.5.0-dev+4e5f944** on 5–6 December 2026.
+  The graph algorithms are unchanged in 1.5.0. The release includes dependency updates.
+- [macOS · Apple M2 Ultra](benchmarks/results/apple-m2-ultra-64gb/README.md)
+  covers six graphs up to 22 million edges with **1.4.0**. This earlier build includes
+  bundle and result writes in the timed calls and uses sampled betweenness.
+
+[Explore the comparison](https://gerulata.com/atlas#proof) or read the
+[methodology](benchmarks/METHODOLOGY.md). The benchmark code is available under the
+[MIT licence](benchmarks/LICENSE). Pull requests with better settings for any tool are welcome.
 
 ## Citing Atlas
 
@@ -92,13 +101,13 @@ If Atlas helps your research, please cite it. GitHub's **Cite this repository** 
 @software{atlas,
   author  = {Trnka, Michal and Čulík, Jakub},
   title   = {Gerulata Atlas},
-  version = {1.4.0},
+  version = {1.5.0},
   year    = {2026},
   publisher = {Gerulata Technologies},
-  doi     = {10.5281/zenodo.24833883},
+  doi     = {10.5281/zenodo.24833882},
   url     = {https://gerulata.com/atlas}
 }
 ```
 
-Each release has its own DOI on Zenodo; [10.5281/zenodo.24833882](https://doi.org/10.5281/zenodo.24833882)
-always resolves to the latest version.
+The [project DOI](https://doi.org/10.5281/zenodo.24833882) resolves to the latest archived
+version. To cite a specific release, choose that version on Zenodo.

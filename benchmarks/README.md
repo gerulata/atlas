@@ -1,14 +1,30 @@
 # Atlas benchmarks
 
-A reproducible benchmark of [Atlas](https://gerulata.com/atlas) against the graph tools people
-use for the same work: **Gephi**, **graph-tool**, **igraph** (with leidenalg), **NetworKit**
-and **NetworkX**. It times connected components, PageRank, k-cores, clustering, Louvain and
-Leiden communities, betweenness and layout on eight public SNAP graphs, from 88 thousand to
-117 million edges, and scores every answer against an exact reference, so a fast wrong answer
-doesn't win.
+We compare [Atlas](https://gerulata.com/atlas), Gephi, graph-tool, igraph with leidenalg,
+NetworKit and NetworkX on public SNAP graphs. The [methodology](METHODOLOGY.md)
+describes the tasks, the time limits and the quality checks.
 
-- Results: [results/apple-m2-ultra-64gb](results/apple-m2-ultra-64gb/README.md)
-- How it works and what's fair: [METHODOLOGY.md](METHODOLOGY.md)
+| Results | Atlas build tested | Graphs | Largest graph |
+| --- | --- | ---: | ---: |
+| [Linux · Threadripper 3960X](results/amd-ryzen-threadripper-3960x-24-core-247gb/README.md) | 1.5.0-dev+4e5f944 | 8 | 117,185,083 edges |
+| [macOS · M2 Ultra](results/apple-m2-ultra-64gb/README.md) | 1.4.0 | 6 | 22,301,964 edges |
+
+The Linux measurements are from the December 5–6 prerelease. Atlas 1.5.0 retains the
+same graph algorithms with updated dependencies. The Mac measurements predate these
+changes. Both reports retain the exact build identifiers and the original measurements.
+
+## How to read the Linux result
+
+The [website](https://gerulata.com/atlas#proof) counts one test per task and graph and
+ranks unrounded median times. It always uses the Atlas Python runner for graph loading
+and analysis, and the GPU CLI for layout. The report also includes the CPU layout.
+
+Atlas had the lowest median time in **63 of 64** comparisons with at least two finishers.
+NetworKit was faster for Louvain on Facebook (4.58 ms versus 5.51 ms). Only Atlas
+completed the LiveJournal and Orkut layouts within the protocol, so those two results
+do not count as wins. Betweenness was measured on the two smallest graphs.
+The ranking measures speed. Check modularity, neighbourhood preservation and the other
+quality scores alongside it, especially when comparing different layout algorithms.
 
 ## Run it
 
@@ -20,9 +36,15 @@ supported.
 uv sync                        # Atlas, igraph, leidenalg, NetworKit, NetworkX (pinned in uv.lock)
 tools/fetch.sh                 # JDK 21 + Gephi toolkit, graph-tool (conda-forge), Atlas command line
 uv run bench data --tier medium+   # download and convert the datasets (checked by SHA-256)
-uv run bench run --tier medium+    # 10-minute ceiling per run; resumes where it stopped
-uv run bench report                # results/<machine>/README.md, summary.csv and charts
+out=$(mktemp -d "$PWD/results/run-XXXXXX")
+uv run bench run --tier medium+ --out "$out"
+uv run bench report --out "$out"   # README.md, summary.csv and charts
 ```
+
+Use `large+` in both tier arguments to include LiveJournal and Orkut. The Atlas CLI and
+Python package are pinned to 1.5.0. Keep a separate results directory for each build.
+The runner resumes any recorded graph/task/tool/repeat in that directory, even if
+the software has changed. Reuse the same directory only to resume an interrupted run.
 
 Run part of it with `--datasets facebook,com-dblp`, `--tools atlas,gephi`,
 `--tasks pagerank,leiden`, `--repeats 1` or `--timeout 300` (the ceiling per run, 600 s by
@@ -35,9 +57,13 @@ needs 64 GB of memory); `small+` and `medium+` include the smaller tiers.
 ```sh
 docker build -t atlas-benchmarks .
 mkdir -p data results
-alias bench='docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/data:/bench/data" -v "$PWD/results:/bench/results" atlas-benchmarks'
-bench run --tier small+
-bench report
+out=$(mktemp -d results/run-XXXXXX)
+atlas_benchmark_container() {
+    docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/data:/bench/data" \
+        -v "$PWD/results:/bench/results" atlas-benchmarks "$@"
+}
+atlas_benchmark_container run --tier small+ --out "/bench/$out"
+atlas_benchmark_container report --out "/bench/$out"
 ```
 
 The container has every tool but Atlas's GPU layout.

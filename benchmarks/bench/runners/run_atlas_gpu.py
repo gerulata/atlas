@@ -1,4 +1,4 @@
-"""Atlas's GPU layout, through the ``atlas-graph`` command line (tools/fetch.sh fetches 1.4.0).
+"""Atlas's GPU layout, through the ``atlas-graph`` command line (tools/fetch.sh fetches 1.5.0).
 
 The Python module lays graphs out on the CPU only; the command line runs SNAP-tFDP's largest
 component on the GPU. ``load_s`` is ``atlas-graph import`` of the TSV edge list, the way a

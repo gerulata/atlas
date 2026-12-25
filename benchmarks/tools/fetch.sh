@@ -5,7 +5,7 @@
 #   .cache/gephi-toolkit.jar Gephi toolkit 0.11.4
 #   .cache/micromamba       micromamba, to make the graph-tool environment
 #   .cache/graph-tool/      a conda-forge environment with graph-tool (from tools/graph-tool.<platform>.lock)
-#   .cache/atlas/atlas-graph the Atlas 1.4.0 command line, for the GPU layout
+#   .cache/atlas/atlas-graph the Atlas 1.5.0 command line, for the GPU layout
 #
 # The Python tools (Atlas, igraph, leidenalg, NetworKit, NetworkX) come from uv.lock: `uv sync`.
 #
@@ -104,34 +104,34 @@ graph_tool() {
   "$CACHE/graph-tool/bin/python" -c 'import graph_tool; print("graph-tool", graph_tool.__version__)'
 }
 
-atlas() {
-  local base=https://gerulata.com/download/atlas/1.4.0
+atlas() (
+  local version=1.5.0
+  local base="https://gerulata.com/download/atlas/$version" tmp dmg deb
   mkdir -p "$CACHE/atlas"
+  # Always refresh the extracted CLI. An earlier release may already be cached.
+  # Replace it by rename so a local symlink never writes through to a development build.
+  tmp=$(mktemp -d "$PWD/$CACHE/atlas.XXXXXX")
+  trap 'rm -rf "$tmp"' EXIT
   case $platform in
     osx-*)
-      fetch "$base/Atlas-1.4.0-macos-universal.dmg" \
-        d151cd00f575afbf2721f1faa8e47990bbca8228284c320427dd0501b4dac03b "$CACHE/Atlas-1.4.0.dmg"
-      if [[ ! -x $CACHE/atlas/atlas-graph ]]; then
-        local mnt
-        mnt=$(mktemp -d)
-        hdiutil attach -quiet -nobrowse -readonly -mountpoint "$mnt" "$CACHE/Atlas-1.4.0.dmg"
-        cp "$mnt/Atlas.app/Contents/MacOS/atlas-graph" "$CACHE/atlas/atlas-graph"
-        hdiutil detach -quiet "$mnt"
-      fi ;;
+      dmg="$CACHE/Atlas-$version.dmg"
+      fetch "$base/Atlas-$version-macos-universal.dmg" \
+        d7d37fcca889122afd711ff539e59dd6fc1a49bb229bf29ad644c1289b379e03 "$dmg"
+      mkdir "$tmp/mnt"
+      hdiutil attach -quiet -nobrowse -readonly -mountpoint "$tmp/mnt" "$dmg"
+      trap 'hdiutil detach -quiet "$tmp/mnt" && rm -rf "$tmp"' EXIT
+      cp "$tmp/mnt/Atlas.app/Contents/MacOS/atlas-graph" "$tmp/atlas-graph" ;;
     linux-64)
-      fetch "$base/atlas-graph_1.4.0_amd64.deb" \
-        31a335d59cd312683814bb8979e6e020d6596694364bb2415b24a875fc91a389 "$CACHE/atlas-graph_1.4.0_amd64.deb"
-      if [[ ! -x $CACHE/atlas/atlas-graph ]]; then
-        local tmp
-        tmp=$(mktemp -d)
-        (cd "$tmp" && ar x "$OLDPWD/$CACHE/atlas-graph_1.4.0_amd64.deb" && tar -xf data.tar.*)
-        cp "$(find "$tmp" -name atlas-graph -type f -perm -u+x | head -1)" "$CACHE/atlas/atlas-graph"
-        rm -rf "$tmp"
-      fi ;;
+      deb="atlas-graph_${version}_amd64.deb"
+      fetch "$base/$deb" \
+        fcf2564cabe0ef868b230b7cdacac82356f1dcc418950aae0be376f66097aa68 "$CACHE/$deb"
+      (cd "$tmp" && ar x "$OLDPWD/$CACHE/$deb" && tar -xf data.tar.* ./usr/bin/atlas-graph)
+      mv "$tmp/usr/bin/atlas-graph" "$tmp/atlas-graph" ;;
     *) echo "no Atlas command line for $platform: the GPU layout is skipped" >&2; return 0 ;;
   esac
-  "$CACHE/atlas/atlas-graph" --version
-}
+  "$tmp/atlas-graph" --version
+  mv -f "$tmp/atlas-graph" "$CACHE/atlas/atlas-graph"
+)
 
 targets=("$@")
 [[ ${#targets[@]} -gt 0 ]] || targets=(jdk gephi graph-tool atlas)

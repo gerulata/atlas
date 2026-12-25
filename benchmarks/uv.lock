@@ -20,7 +20,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "atlas-graph", specifier = "==1.4.0" },
+    { name = "atlas-graph", specifier = "==1.5.0" },
     { name = "igraph", specifier = "==1.0.0" },
     { name = "leidenalg", specifier = "==0.12.0" },
     { name = "matplotlib", specifier = ">=3.9" },
@@ -33,15 +33,15 @@ requires-dist = [
 
 [[package]]
 name = "atlas-graph"
-version = "1.4.0"
+version = "1.5.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pyarrow" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/c2/f6/a13bfa527ba7a964b0ca62b74704a0ddbbf8f19bf044115d004b3135fa63/atlas_graph-1.4.0-cp39-abi3-macosx_13_0_arm64.macosx_13_0_universal2.macosx_13_0_x86_64.whl", hash = "sha256:0c2525eb5fe65b48741c583f337c5f16e6c737b5f368c6a14b6c26ebca6720c9", size = 8542234, upload-time = "2026-12-02T15:56:34.403Z" },
-    { url = "https://files.pythonhosted.org/packages/61/4e/321822e5e52399d7d70758899b3075f5f99306e47a0b1b82ba0dbaa7c02a/atlas_graph-1.4.0-cp39-abi3-manylinux_2_28_x86_64.whl", hash = "sha256:3890fce654dfa28011a542823be2da171c62d937802f4cf5e8b6c143c578b586", size = 4867534, upload-time = "2026-12-02T15:56:36.587Z" },
-    { url = "https://files.pythonhosted.org/packages/ed/6b/631c784a87abb8546c0877116068a634c8c803ea68c1c920f5360a968615/atlas_graph-1.4.0-cp39-abi3-win_amd64.whl", hash = "sha256:a2d96ad7e8df43bee03df02e488b525897ad3327e3bad3c17973b8ff61ab2d72", size = 5042894, upload-time = "2026-12-02T15:56:38.544Z" },
+    { url = "https://files.pythonhosted.org/packages/42/fa/e9f56600efa8640f1e8de51702848add15be5622132018682c31775478a1/atlas_graph-1.5.0-cp39-abi3-macosx_13_0_arm64.macosx_13_0_universal2.macosx_13_0_x86_64.whl", hash = "sha256:a6ff3d872c12bd15c261a017b701366c69a60544085f0d5d089d6bc15ee0b366", size = 12620397, upload-time = "2026-12-25T08:18:33.211Z" },
+    { url = "https://files.pythonhosted.org/packages/6a/8a/8750a4d8bb235e156eb86e340d517a06ebeb29c6040b8788d926300dd922/atlas_graph-1.5.0-cp39-abi3-manylinux_2_28_x86_64.whl", hash = "sha256:7cd469fd580358cd1450e99105f4bff204520eb379f9054c9a70a7e8fe7e0ef9", size = 6962744, upload-time = "2026-12-25T08:18:36.178Z" },
+    { url = "https://files.pythonhosted.org/packages/06/e7/56945978798ff2056be3a7b987fe1e9cd3edb67ca479416b4c8f5816fca5/atlas_graph-1.5.0-cp39-abi3-win_amd64.whl", hash = "sha256:aff0d675f157cc3d5c229d0cb84f2043c47500f50f5eb9933e384a4233de164c", size = 7401225, upload-time = "2026-12-25T08:18:38.284Z" },
 ]
 
 [[package]]
